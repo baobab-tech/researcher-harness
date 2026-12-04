@@ -13,7 +13,7 @@ curl -sL --max-time 90 -A "Mozilla/5.0" "$url" -o "$tmp"
 if file "$tmp" | grep -q PDF; then pdftotext -layout "$tmp" - > "$tmp.txt" && mv "$tmp.txt" "$tmp" && done_with pdftotext; fi
 
 auth=(); has JINA_API_KEY && auth=(-H "Authorization: Bearer $JINA_API_KEY")
-curl -s --max-time 90 "https://r.jina.ai/$url" "${auth[@]}" -o "$tmp"; blocked || done_with jina
+curl -s --max-time 90 "https://r.jina.ai/$url" ${auth[@]+"${auth[@]}"} -o "$tmp"; blocked || done_with jina
 
 if has TAVILY_API_KEY; then
   curl -s --max-time 90 -X POST https://api.tavily.com/extract -H "Authorization: Bearer $TAVILY_API_KEY" -H "Content-Type: application/json" \
