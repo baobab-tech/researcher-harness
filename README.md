@@ -152,9 +152,10 @@ Free tiers, coverage, and fallbacks for each provider: [tools/search-providers.m
 
 ```bash
 git clone https://github.com/baobab-tech/researcher-harness && cd researcher-harness
-cp .env.example .env        # every key optional; add any you have
-scripts/keys.sh             # shows what is usable
-brew install jq poppler     # or apt-get install jq poppler-utils
+cp .env.example .env          # every key optional; add any you have
+scripts/keys.sh               # shows what is usable
+brew install jq poppler       # or apt-get install jq poppler-utils
+sudo port install jq poppler  # MacPorts
 ```
 
 Open the folder in Claude Code, Claude Cowork, Codex, or any agent that reads `AGENTS.md`, and ask
